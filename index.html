@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Lesson 2: Making Decisions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a; /* slate-900 */
+            color: #f8fafc; /* slate-50 */
+            overflow: hidden; /* Prevent scrolling, act like a real presentation */
+        }
+        .code-font { font-family: 'Fira Code', monospace; }
+        
+        /* Syntax Highlighting Classes */
+        .kw { color: #f28b82; font-weight: 500; } /* Keyword - red/pink */
+        .str { color: #81c995; } /* String - green */
+        .func { color: #8ab4f8; } /* Function - blue */
+        .num { color: #fbbc04; } /* Number - yellow */
+        .com { color: #9aa0a6; font-style: italic; } /* Comment - gray */
+        .op { color: #f28b82; } /* Operator */
+
+        /* Slide Transitions */
+        .slide {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+        .slide.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        /* Subtle animated background */
+        .bg-pattern {
+            background-image: radial-gradient(circle at 15% 50%, rgba(56, 189, 248, 0.05), transparent 25%),
+                              radial-gradient(circle at 85% 30%, rgba(52, 211, 153, 0.05), transparent 25%);
+        }
+    </style>
+</head>
+<body class="h-screen w-screen flex flex-col items-center justify-center bg-pattern">
+
+    <!-- Main Presentation Container -->
+    <div class="relative w-full max-w-6xl aspect-[16/9] bg-slate-900 rounded-2xl shadow-2xl border border-slate-700/50 overflow-hidden flex flex-col">
+        
+        <!-- Slides Container -->
+        <div id="slides-container" class="flex-grow relative w-full h-full">
+
+            <!-- Slide 1: Title -->
+            <div class="slide active flex-col items-center justify-center h-full text-center p-12 relative">
+                <div class="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-purple-500/10 z-0"></div>
+                <div class="z-10">
+                    <span class="px-4 py-1 rounded-full bg-blue-500/20 text-blue-300 text-sm font-semibold tracking-wide uppercase mb-6 inline-block">Programming Club • Lesson 2</span>
+                    <h1 class="text-6xl font-bold tracking-tight mb-4 text-white">Making Decisions in Python</h1>
+                    <p class="text-2xl text-slate-400 mb-12">Conditionals & User Input</p>
+                    
+                    <div class="bg-slate-800/80 backdrop-blur border border-slate-700 rounded-xl p-6 max-w-lg mx-auto shadow-lg">
+                        <p class="text-slate-300 text-lg">Last time: <span class="text-slate-500 line-through">we stored information.</span></p>
+                        <p class="text-emerald-400 font-semibold text-xl mt-2">Today: we make programs that <i>think</i>.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2: Recap -->
+            <div class="slide flex-col justify-center h-full p-16">
+                <h2 class="text-4xl font-bold mb-10 text-blue-400 border-b border-slate-700 pb-4">Quick Recap</h2>
+                <div class="grid grid-cols-2 gap-12 items-center">
+                    <div>
+                        <ul class="space-y-6 text-xl text-slate-300">
+                            <li class="flex items-start"><i class="fa-solid fa-box text-blue-400 mt-1 mr-4"></i> <div><strong>Variables</strong> are containers to store data.</div></li>
+                            <li class="flex items-start"><i class="fa-solid fa-equals text-blue-400 mt-1 mr-4"></i> <div><span class="code-font text-pink-400">=</span> means <i>assignment</i>, not equality!</div></li>
+                            <li class="flex items-start"><i class="fa-solid fa-shapes text-blue-400 mt-1 mr-4"></i> <div><strong>Data types:</strong> strings (text) and ints (whole numbers).</div></li>
+                        </ul>
+                    </div>
+                    <div class="bg-[#010409] p-8 rounded-xl border border-slate-700 shadow-inner">
+                        <pre class="code-font text-lg leading-relaxed text-slate-300"><span class="kw">name</span> <span class="op">=</span> <span class="str">"Alex"</span>
+<span class="kw">age</span> <span class="op">=</span> <span class="num">15</span>
+
+<span class="func">print</span>(<span class="str">"Name:"</span>, <span class="kw">name</span>)
+<span class="func">print</span>(<span class="str">"Age:"</span>, <span class="kw">age</span>)</pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3: Input -->
+            <div class="slide flex-col justify-center h-full p-16">
+                <h2 class="text-4xl font-bold mb-10 text-blue-400 border-b border-slate-700 pb-4">Making Programs Interactive</h2>
+                <div class="grid grid-cols-2 gap-12 items-start">
+                    <div>
+                        <p class="text-xl text-slate-300 mb-6 leading-relaxed">
+                            The <span class="code-font text-blue-300 bg-slate-800 px-2 py-1 rounded">input()</span> function waits for the user to type something and press Enter.
+                        </p>
+                        <div class="bg-[#010409] p-6 rounded-xl border border-slate-700 mb-8">
+                            <pre class="code-font text-lg text-slate-300"><span class="kw">name</span> <span class="op">=</span> <span class="func">input</span>(<span class="str">"What is your name? "</span>)
+<span class="func">print</span>(<span class="str">"Hello"</span>, <span class="kw">name</span>)</pre>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="bg-amber-900/20 border-l-4 border-amber-500 p-6 rounded-r-xl mb-6">
+                            <h3 class="text-xl font-bold text-amber-500 mb-2"><i class="fa-solid fa-triangle-exclamation mr-2"></i>Crucial Rule</h3>
+                            <p class="text-slate-300">Input is ALWAYS returned as a <em>string</em> (text).</p>
+                        </div>
+                        <p class="text-xl text-slate-300 mb-6">If you want to do math with user input, you must convert it to a number using <span class="code-font text-blue-300 bg-slate-800 px-2 py-1 rounded">int()</span>.</p>
+                        <div class="bg-[#010409] p-6 rounded-xl border border-slate-700">
+                            <pre class="code-font text-lg text-slate-300"><span class="com"># Wrap input() inside int()</span>
+<span class="kw">age</span> <span class="op">=</span> <span class="func">int</span>(<span class="func">input</span>(<span class="str">"How old are you? "</span>))</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 4: Conditionals (if) -->
+            <div class="slide flex-col justify-center h-full p-16">
+                <h2 class="text-4xl font-bold mb-10 text-blue-400 border-b border-slate-700 pb-4">Conditionals (if statements)</h2>
+                <p class="text-xl text-slate-300 mb-8">Conditionals allow your code to take different paths. The condition evaluated must result in <span class="code-font text-blue-300 font-bold">True</span> or <span class="code-font text-blue-300 font-bold">False</span>.</p>
+                
+                <div class="bg-[#010409] p-8 rounded-xl border border-slate-700 shadow-inner mb-8">
+                    <pre class="code-font text-xl text-slate-300"><span class="kw">age</span> <span class="op">=</span> <span class="func">int</span>(<span class="func">input</span>(<span class="str">"How old are you? "</span>))
+
+<span class="kw">if</span> <span class="kw">age</span> <span class="op">&gt;=</span> <span class="num">18</span>:
+    <span class="com"># This indented block only runs if True</span>
+    <span class="func">print</span>(<span class="str">"You are an adult."</span>)</pre>
+                </div>
+
+                <div class="grid grid-cols-2 gap-8">
+                    <div class="bg-slate-800 p-6 rounded-xl border border-slate-700">
+                        <p class="text-lg text-slate-300"><span class="code-font font-bold text-pink-400 text-xl mr-2">&gt;=</span> means "greater than or equal to".</p>
+                    </div>
+                    <div class="bg-rose-900/20 border-l-4 border-rose-500 p-6 rounded-r-xl">
+                        <p class="text-lg text-slate-300"><strong class="text-rose-400">Indentation matters!</strong> If you forget to indent, Python won't know what code belongs inside the 'if' statement.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 5: if / else -->
+            <div class="slide flex-col justify-center h-full p-16">
+                <h2 class="text-4xl font-bold mb-10 text-blue-400 border-b border-slate-700 pb-4">The Default Path: if / else</h2>
+                <div class="grid grid-cols-2 gap-12 items-stretch h-full">
+                    <div class="flex flex-col justify-center">
+                        <p class="text-xl text-slate-300 mb-6 leading-relaxed">What if the condition is False? We use <span class="code-font text-pink-400 font-bold bg-slate-800 px-2 py-1 rounded">else</span> to catch everything that didn't meet the initial condition.</p>
+                        
+                        <div class="bg-slate-800 rounded-xl p-6 border border-slate-700 space-y-4 mt-4">
+                            <h3 class="text-white font-bold text-xl mb-4">Golden Rules:</h3>
+                            <p class="text-lg text-slate-300"><i class="fa-solid fa-check text-emerald-400 mr-2"></i> <span class="code-font text-pink-400">else</span> <strong>never</strong> has a condition next to it.</p>
+                            <p class="text-lg text-slate-300"><i class="fa-solid fa-check text-emerald-400 mr-2"></i> Only <strong>ONE</strong> of these blocks will ever run. They are mutually exclusive.</p>
+                        </div>
+                    </div>
+                    <div class="bg-[#010409] p-8 rounded-xl border border-slate-700 h-full flex flex-col justify-center">
+                        <pre class="code-font text-lg text-slate-300"><span class="kw">age</span> <span class="op">=</span> <span class="func">int</span>(<span class="func">input</span>(<span class="str">"How old are you? "</span>))
+
+<span class="kw">if</span> <span class="kw">age</span> <span class="op">&gt;=</span> <span class="num">18</span>:
+    <span class="func">print</span>(<span class="str">"You are an adult."</span>)
+<span class="kw">else</span>:
+    <span class="com"># Runs if age is 17 or less</span>
+    <span class="func">print</span>(<span class="str">"You are a minor."</span>)</pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 6: elif -->
+            <div class="slide flex-col justify-center h-full p-16">
+                <h2 class="text-4xl font-bold mb-10 text-blue-400 border-b border-slate-700 pb-4">Multiple Paths: elif</h2>
+                <div class="grid grid-cols-12 gap-10 items-stretch">
+                    <div class="col-span-5 flex flex-col justify-center">
+                        <p class="text-xl text-slate-300 mb-6 leading-relaxed">When you have more than two options, use <span class="code-font text-pink-400 font-bold bg-slate-800 px-2 py-1 rounded">elif</span> (short for "else if").</p>
+                        <ul class="space-y-4 text-lg text-slate-300 list-disc pl-5">
+                            <li>Python checks conditions from <strong>top to bottom</strong>.</li>
+                            <li>The first <span class="code-font text-blue-300">True</span> condition runs, and the rest are ignored.</li>
+                            <li class="text-amber-400"><strong>Order matters!</strong> What would happen if we put <code class="code-font text-pink-400">&gt;= 70</code> first?</li>
+                        </ul>
+                    </div>
+                    <div class="col-span-7 bg-[#010409] p-8 rounded-xl border border-slate-700 shadow-inner">
+                        <pre class="code-font text-lg text-slate-300"><span class="kw">grade</span> <span class="op">=</span> <span class="func">int</span>(<span class="func">input</span>(<span class="str">"Enter your score: "</span>))
+
+<span class="kw">if</span> <span class="kw">grade</span> <span class="op">&gt;=</span> <span class="num">90</span>:
+    <span class="func">print</span>(<span class="str">"Grade: A"</span>)
+<span class="kw">elif</span> <span class="kw">grade</span> <span class="op">&gt;=</span> <span class="num">80</span>:
+    <span class="func">print</span>(<span class="str">"Grade: B"</span>)
+<span class="kw">elif</span> <span class="kw">grade</span> <span class="op">&gt;=</span> <span class="num">70</span>:
+    <span class="func">print</span>(<span class="str">"Grade: C"</span>)
+<span class="kw">else</span>:
+    <span class="func">print</span>(<span class="str">"Grade: D or below"</span>)</pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 7: Table -->
+            <div class="slide flex-col justify-start h-full p-16">
+                <h2 class="text-4xl font-bold mb-10 text-blue-400 border-b border-slate-700 pb-4">Comparison Operators Reference</h2>
+                <div class="overflow-hidden rounded-xl border border-slate-700 w-full mb-8 shadow-lg">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-800 text-white text-xl">
+                                <th class="p-4 border-b border-slate-700 w-1/4">Operator</th>
+                                <th class="p-4 border-b border-slate-700 w-1/3">Meaning</th>
+                                <th class="p-4 border-b border-slate-700">Example</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-lg text-slate-300">
+                            <tr class="bg-slate-900 border-b border-slate-800 hover:bg-slate-800/50 transition-colors">
+                                <td class="p-4"><span class="code-font font-bold text-pink-400 bg-slate-950 px-3 py-1 rounded">==</span></td>
+                                <td class="p-4">Equal to</td>
+                                <td class="p-4 code-font">age <span class="op">==</span> <span class="num">18</span></td>
+                            </tr>
+                            <tr class="bg-slate-800/30 border-b border-slate-800 hover:bg-slate-800/50 transition-colors">
+                                <td class="p-4"><span class="code-font font-bold text-pink-400 bg-slate-950 px-3 py-1 rounded">!=</span></td>
+                                <td class="p-4">Not equal to</td>
+                                <td class="p-4 code-font">pwd <span class="op">!=</span> <span class="str">"123"</span></td>
+                            </tr>
+                            <tr class="bg-slate-900 border-b border-slate-800 hover:bg-slate-800/50 transition-colors">
+                                <td class="p-4"><span class="code-font font-bold text-pink-400 bg-slate-950 px-3 py-1 rounded">&gt;</span></td>
+                                <td class="p-4">Greater than</td>
+                                <td class="p-4 code-font">score <span class="op">&gt;</span> <span class="num">90</span></td>
+                            </tr>
+                            <tr class="bg-slate-800/30 border-b border-slate-800 hover:bg-slate-800/50 transition-colors">
+                                <td class="p-4"><span class="code-font font-bold text-pink-400 bg-slate-950 px-3 py-1 rounded">&lt;</span></td>
+                                <td class="p-4">Less than</td>
+                                <td class="p-4 code-font">lives <span class="op">&lt;</span> <span class="num">1</span></td>
+                            </tr>
+                            <tr class="bg-slate-900 border-b border-slate-800 hover:bg-slate-800/50 transition-colors">
+                                <td class="p-4"><span class="code-font font-bold text-pink-400 bg-slate-950 px-3 py-1 rounded">&gt;=</span></td>
+                                <td class="p-4">Greater than or equal to</td>
+                                <td class="p-4 code-font">level <span class="op">&gt;=</span> <span class="num">5</span></td>
+                            </tr>
+                            <tr class="bg-slate-800/30 hover:bg-slate-800/50 transition-colors">
+                                <td class="p-4"><span class="code-font font-bold text-pink-400 bg-slate-950 px-3 py-1 rounded">&lt;=</span></td>
+                                <td class="p-4">Less than or equal to</td>
+                                <td class="p-4 code-font">price <span class="op">&lt;=</span> <span class="num">20</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="bg-amber-900/20 border border-amber-500/50 border-l-4 border-l-amber-500 p-4 rounded-r-lg w-full">
+                    <p class="text-amber-400 font-semibold"><i class="fa-solid fa-triangle-exclamation mr-2"></i> WARNING: <span class="code-font text-white bg-slate-800 px-1 rounded">=</span> assigns a value. <span class="code-font text-white bg-slate-800 px-1 rounded">==</span> compares two values. Do not mix them up!</p>
+                </div>
+            </div>
+
+            <!-- Slide 8: Guided Project -->
+            <div class="slide flex-col justify-center h-full p-16">
+                <h2 class="text-4xl font-bold mb-10 text-blue-400 border-b border-slate-700 pb-4">Guided Project: Guessing Game</h2>
+                <div class="grid grid-cols-2 gap-10">
+                    <div class="flex flex-col">
+                        <h3 class="text-2xl font-semibold mb-4 text-white">1. Basic Version</h3>
+                        <div class="bg-[#010409] p-6 rounded-xl border border-slate-700 flex-grow">
+                            <pre class="code-font text-base text-slate-300"><span class="kw">secret</span> <span class="op">=</span> <span class="num">7</span>
+<span class="kw">guess</span> <span class="op">=</span> <span class="func">int</span>(<span class="func">input</span>(<span class="str">"Guess a number: "</span>))
+
+<span class="kw">if</span> <span class="kw">guess</span> <span class="op">==</span> <span class="kw">secret</span>:
+    <span class="func">print</span>(<span class="str">"Correct!"</span>)
+<span class="kw">else</span>:
+    <span class="func">print</span>(<span class="str">"Wrong!"</span>)</pre>
+                        </div>
+                    </div>
+                    <div class="flex flex-col">
+                        <h3 class="text-2xl font-semibold mb-4 text-emerald-400">2. Upgraded Version</h3>
+                        <div class="bg-[#010409] p-6 rounded-xl border border-emerald-900/50 flex-grow">
+                            <pre class="code-font text-base text-slate-300"><span class="kw">secret</span> <span class="op">=</span> <span class="num">7</span>
+<span class="kw">guess</span> <span class="op">=</span> <span class="func">int</span>(<span class="func">input</span>(<span class="str">"Guess a number: "</span>))
+
+<span class="kw">if</span> <span class="kw">guess</span> <span class="op">==</span> <span class="kw">secret</span>:
+    <span class="func">print</span>(<span class="str">"Correct!"</span>)
+<span class="kw">elif</span> <span class="kw">guess</span> <span class="op">&gt;</span> <span class="kw">secret</span>:
+    <span class="func">print</span>(<span class="str">"Too high!"</span>)
+<span class="kw">else</span>:
+    <span class="func">print</span>(<span class="str">"Too low!"</span>)</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 9: Challenges -->
+            <div class="slide flex-col justify-center h-full p-16">
+                <h2 class="text-4xl font-bold mb-12 text-blue-400 border-b border-slate-700 pb-4 text-center">Hands-On Challenges (Pick One)</h2>
+                <div class="grid grid-cols-3 gap-8">
+                    <div class="bg-slate-800 p-8 rounded-2xl border-t-4 border-t-blue-500 shadow-xl relative overflow-hidden group hover:-translate-y-2 transition-transform">
+                        <i class="fa-solid fa-calculator text-5xl text-blue-500/20 absolute -bottom-4 -right-4 group-hover:scale-110 transition-transform"></i>
+                        <h3 class="text-2xl font-bold text-white mb-4 flex items-center"><i class="fa-solid fa-calculator text-blue-400 mr-3"></i> Calculator</h3>
+                        <p class="text-slate-300 text-lg">Ask for two numbers and a math symbol (+, -, *, /). Use an if/elif structure to calculate and print the result.</p>
+                    </div>
+                    <div class="bg-slate-800 p-8 rounded-2xl border-t-4 border-t-emerald-500 shadow-xl relative overflow-hidden group hover:-translate-y-2 transition-transform">
+                        <i class="fa-solid fa-graduation-cap text-5xl text-emerald-500/20 absolute -bottom-4 -right-4 group-hover:scale-110 transition-transform"></i>
+                        <h3 class="text-2xl font-bold text-white mb-4 flex items-center"><i class="fa-solid fa-graduation-cap text-emerald-400 mr-3"></i> Eligibility</h3>
+                        <p class="text-slate-300 text-lg">Ask a student for their Age and GPA. Write the logic to determine if they qualify for the Advanced Program.</p>
+                    </div>
+                    <div class="bg-slate-800 p-8 rounded-2xl border-t-4 border-t-purple-500 shadow-xl relative overflow-hidden group hover:-translate-y-2 transition-transform">
+                        <i class="fa-solid fa-gamepad text-5xl text-purple-500/20 absolute -bottom-4 -right-4 group-hover:scale-110 transition-transform"></i>
+                        <h3 class="text-2xl font-bold text-white mb-4 flex items-center"><i class="fa-solid fa-gamepad text-purple-400 mr-3"></i> Game Upgrade</h3>
+                        <p class="text-slate-300 text-lg">Take the Number Guessing game and expand it. Give the player 3 distinct tries to get the answer right.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 10: Bonus -->
+            <div class="slide flex-col justify-center h-full p-16 relative overflow-hidden">
+                <div class="absolute right-0 top-0 bottom-0 w-1/3 bg-gradient-to-l from-yellow-500/10 to-transparent"></div>
+                <div class="relative z-10 w-2/3 pr-12">
+                    <h2 class="text-4xl font-bold mb-6 text-yellow-400 flex items-center"><i class="fa-solid fa-bolt mr-4"></i>Bonus Challenge</h2>
+                    <h3 class="text-2xl text-white mb-6">For Fast Finishers</h3>
+                    <p class="text-xl text-slate-300 mb-8 leading-relaxed">Hardcoding the secret number is boring. Let's make the computer pick a random number every time the program runs.</p>
+                    
+                    <div class="bg-[#010409] p-6 rounded-xl border border-slate-700 shadow-lg mb-8">
+                        <pre class="code-font text-lg text-slate-300"><span class="kw">import</span> random
+
+<span class="com"># Picks a random number between 1 and 10</span>
+<span class="kw">secret_number</span> <span class="op">=</span> random.<span class="func">randint</span>(<span class="num">1</span>, <span class="num">10</span>)</pre>
+                    </div>
+                    
+                    <div class="inline-block bg-yellow-500/20 border border-yellow-500/50 px-6 py-3 rounded-lg text-yellow-300 text-lg font-semibold">
+                        Challenge: Add this to your game!
+                    </div>
+                </div>
+                <i class="fa-solid fa-code text-[15rem] text-yellow-500/5 absolute -right-10 top-1/2 -translate-y-1/2"></i>
+            </div>
+
+        </div>
+
+        <!-- Presentation Controls (Footer) -->
+        <div class="h-16 bg-slate-950 border-t border-slate-800 flex items-center justify-between px-6 z-50">
+            <div class="flex items-center space-x-4">
+                <button id="prevBtn" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+                    <i class="fa-solid fa-chevron-left mr-2"></i> Prev
+                </button>
+                <button id="nextBtn" class="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+                    Next <i class="fa-solid fa-chevron-right ml-2"></i>
+                </button>
+            </div>
+            
+            <div class="text-slate-400 font-medium tracking-widest text-sm">
+                SLIDE <span id="slideIndicator" class="text-white">1</span> OF <span id="totalIndicator">10</span>
+            </div>
+            
+            <div class="text-slate-500 text-sm hidden md:block">
+                Use <i class="fa-solid fa-arrow-left mx-1"></i> <i class="fa-solid fa-arrow-right mx-1"></i> keys to navigate
+            </div>
+        </div>
+        
+        <!-- Progress Bar -->
+        <div class="h-1 w-full bg-slate-800 absolute top-0 left-0">
+            <div id="progressBar" class="h-full bg-blue-500 transition-all duration-300 ease-out w-[10%]"></div>
+        </div>
+    </div>
+
+    <!-- Presentation Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const slides = document.querySelectorAll('.slide');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const slideIndicator = document.getElementById('slideIndicator');
+            const totalIndicator = document.getElementById('totalIndicator');
+            const progressBar = document.getElementById('progressBar');
+            
+            let currentSlideIndex = 0;
+            const totalSlides = slides.length;
+            totalIndicator.textContent = totalSlides;
+
+            function updatePresentation() {
+                // Update slides visibility
+                slides.forEach((slide, index) => {
+                    if (index === currentSlideIndex) {
+                        slide.classList.add('active');
+                    } else {
+                        slide.classList.remove('active');
+                    }
+                });
+
+                // Update UI indicators
+                slideIndicator.textContent = currentSlideIndex + 1;
+                progressBar.style.width = `${((currentSlideIndex + 1) / totalSlides) * 100}%`;
+
+                // Update button states
+                prevBtn.disabled = currentSlideIndex === 0;
+                nextBtn.disabled = currentSlideIndex === totalSlides - 1;
+            }
+
+            function nextSlide() {
+                if (currentSlideIndex < totalSlides - 1) {
+                    currentSlideIndex++;
+                    updatePresentation();
+                }
+            }
+
+            function prevSlide() {
+                if (currentSlideIndex > 0) {
+                    currentSlideIndex--;
+                    updatePresentation();
+                }
+            }
+
+            // Button Click Listeners
+            nextBtn.addEventListener('click', nextSlide);
+            prevBtn.addEventListener('click', prevSlide);
+
+            // Keyboard Navigation
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight' || e.key === ' ') {
+                    nextSlide();
+                } else if (e.key === 'ArrowLeft') {
+                    prevSlide();
+                }
+            });
+
+            // Initialize
+            updatePresentation();
+        });
+    </script>
+</body>
+</html>
